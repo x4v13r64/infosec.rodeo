@@ -13,8 +13,9 @@ ANONYMIZATION:
   - Real NUMBERS are fine and wanted (star/fork counts, day counts, aggregate totals).
   - Bug bounty PLATFORMS (Intigriti / Cantina / HackerOne) are named in the "what programs get right"
     section, because that's public praise/critique of their models, not a vuln. CONFIRM this is OK.
-OPEN ITEMS (filled once Firefox-session / API access to H1, Intigriti, Bugcrowd, MSRC lands):
-  - [X]-day response times and final states in the dismissal section.
+OPEN ITEMS:
+  - H1 DONE (official hacker API): 35 campaign reports, 3 paid, 11 informative; AWS 12->VDP, 6 fixed, 0 paid.
+  - Intigriti / Bugcrowd / MSRC: still to pull (Intigriti API token now available).
   - Cantina turnaround + Intigriti stuck-slot frequency in the "what programs get right" section.
 -->
 
@@ -24,7 +25,7 @@ If you've been to a security conference in the last three years, you've seen thi
 
 Then we all go home and do nothing about the version of that exact problem sitting in our own repos.
 
-I know, because I went looking. Over a few months I built some tooling to find one specific, deeply unglamorous flavor of supply-chain exposure, and I ended up filing [**816** findings across **421** organizations]. This is what I learned, in three acts.
+I know, because I went looking. Over a few months I built some tooling to find one specific, deeply unglamorous flavor of supply-chain exposure, and I ended up filing 816 findings across 421 organizations. This is what I learned, in three acts.
 
 ## I Found the Bugs Everyone Says They're Afraid Of
 
@@ -50,15 +51,17 @@ I'll say the nice thing first, because it's true: some programs were great. Fast
 
 But the median experience of reporting a live supply-chain bug to a large company was a slow, strange, faintly insulting dance that I saw enough times to start naming the moves. Here are the five I saw most.
 
-**1. The silent close.** The purest form. You file a clean, reproducible report. Nothing happens. [X] days later it's closed with no human ever having typed a sentence to you. There's nothing to argue with, which is the point. You cannot appeal a shrug.
+**1. The silent close.** The purest form. You file a clean, reproducible report. Nothing happens, and then it's closed with no human ever having typed a sentence to you. One company marked a live, reproducible finding as *spam* the same day it landed. There's nothing to argue with, which is the point. You cannot appeal a shrug.
 
-**2. The "informative" downgrade.** The most common, and the most quietly maddening. The report is accepted as *true*, and also declared not worth paying for. The consumer-electronics case from act one went this way: they marked a live, credential-reachable finding "informative" on the strength of a developer-tooling config that redirects the dependency *locally*. The problem is that redirect never ships. It protects the maintainers' own machines and does nothing for the published package, the plain install path, or the exact script their own README tells real users to run. Last I checked, the name was still claimable.
+**2. The "informative" downgrade.** The most common, and the most quietly maddening. The report is accepted as *true*, and also declared not worth paying for. The consumer-electronics case from act one went this way: they marked a live, credential-reachable finding "informative" on the strength of a developer-tooling config that redirects the dependency *locally*. The problem is that redirect never ships. It protects the maintainers' own machines and does nothing for the published package, the plain install path, or the exact script their own README tells real users to run. They closed it informative twelve days after I filed. Last I checked, the name was still claimable.
 
-**3. The quiet fix, then the denial.** My favorite, the way a bruise is your favorite when you keep pressing it. A company in the crypto-infrastructure space had a squattable, unregistered package name live on their main branch for over a month. During the back-and-forth they quietly *fixed* it. The commit that removed it says, in plain words, that it's removing the unregistered dependency. And then they argued the report wasn't valid. One hand patches the exact bug while the other tells you it was never a bug.
+**3. The quiet fix, then the denial.** My favorite, the way a bruise is your favorite when you keep pressing it. A company in the crypto-infrastructure space had a squattable, unregistered package name live on their main branch for over a month. During the back-and-forth they quietly *fixed* it. The commit that removed it says, in plain words, that it's removing the unregistered dependency. And then they argued the report wasn't valid. Forty-four days after I filed, it was closed as not applicable. One hand patches the exact bug while the other tells you it was never a bug.
 
 **4. The scope shell game.** "That repo isn't in scope." "Sample code isn't covered." "That's a different business unit." Meanwhile the repo in question has the company's name on it, ships to customers, and carries the install instructions those customers follow. The scope boundary is drawn to protect the program, not the user. A bug's blast radius does not care which internal team owns the repo.
 
 **5. The mitigation that isn't.** The most technically interesting failure, usually offered in good faith. Someone points at a real piece of config and says "we're protected, see." And they are, from one angle. The workspace override protects local development. The runtime path injection protects the sandbox. The private index is configured, on the machines that have it configured. None of those follow the artifact out the door. The published package, the copied sample, the fresh install all resolve the name the plain way, against the public index, exactly as if the clever mitigation didn't exist. I spent more words than I'd like admitting explaining the difference between "resolves safely in our repo" and "resolves safely everywhere this ships." It's an easy distinction to miss. It's also the entire bug.
+
+Here's the scoreboard from one major platform, where I filed 35 of these. Three paid a bounty. Three. The single most common outcome was not "fixed" and not "rejected," it was "informative": yes, this is real, no, we will not be paying for it. Stack up informative, not-applicable, duplicate, and spam and you have the large majority of the reports.
 
 Notice what none of these five are. None of them are "your finding is wrong." I got very few of those, and the ones I got were fair. The dismissals were almost never about *truth*. They were about *appetite*. The bug is real, reproducible, and reachable, and the company simply doesn't want to spend a triage slot, a payout, or a scope decision on it.
 
@@ -76,11 +79,11 @@ AI turned bug bounty into a firehose. Anyone can point a model at a target and g
 
 **HackerOne keeps the front end light and lets triage carry the weight.** Fewer hard restrictions than the others, and the triage holds up under that volume. It's the counter-example to the caps: you don't strictly need to ration submissions if your triage is good enough to sort the firehose.
 
-Now the criticism, and it's the same everywhere: **triage is too slow.** Here's the tell. AI is obviously well integrated at the *intake filter*: dedup, spam suppression, first-pass validity, the stuff that protects the program's inbox. That part is fast and getting faster. But actual *triage*, where a human decides whether your real finding is real and what it's worth, still moves at the old pace, and reports sit for weeks. The industry raced to automate the half of the pipeline that protects the *program* from noise, and left the half that respects the *reporter's* time almost untouched. Point the same models you already trust for intake at first-pass triage too. Not to make the final call, but to get a real finding in front of a human in days instead of weeks. The technology is already in the building. It's just aimed at the wrong half of the funnel.
+Now the criticism, and it's the same everywhere: **triage is too slow.** Here's the tell. AI is obviously well integrated at the *intake filter*: dedup, spam suppression, first-pass validity, the stuff that protects the program's inbox. That part is fast and getting faster. But actual *triage*, where a human decides whether your real finding is real and what it's worth, still moves at the old pace. On one platform my reports usually drew a first response within a day, and then the decision that actually mattered could take three months. A couple are still in limbo, accepted but unresolved, half a year on. The industry raced to automate the half of the pipeline that protects the *program* from noise, and left the half that respects the *reporter's* time almost untouched. Point the same models you already trust for intake at first-pass triage too. Not to make the final call, but to get a real finding in front of a human in days instead of weeks. The technology is already in the building. It's just aimed at the wrong half of the funnel.
 
 And then the structural scandal, the part I actually want you to leave with. A huge share of supply-chain findings get ruled out of the *paid* scope and quietly rerouted to a Vulnerability Disclosure Program. A bug bounty pays you; a VDP thanks you. Same report, same fix, same company now measurably safer, and the only variable is whether they feel like opening their wallet.
 
-The tell is that some of the largest companies in the world run both at once. One of the biggest cloud-and-retail companies on the planet operates a well-funded paid bounty *and* a separate VDP on the same platform, and routes an entire class of supply-chain bug to the unpaid side. At that scale it isn't a budget decision. It's a statement that this category of problem, the one their own keynotes call existential, isn't worth a payout.
+The tell is that some of the largest companies in the world run both at once. One of the biggest cloud-and-retail companies on the planet operates a well-funded paid bounty *and* a separate unpaid disclosure track on the same platform. I sent a dozen of these findings into the unpaid track. They fixed six of them and paid for none. The single report that reached the paid program next door came back marked informative. Fixing six supply-chain bugs for free while the paid queue waves the whole category through is not a budget decision at that scale. It's a statement that this problem, the one their own keynotes call existential, isn't worth a payout.
 
 And that's still better than the companies with no front door at all. Some enormous organizations, including a legacy enterprise-software giant whose products sit underneath half the systems you'll touch today, have no paid program and no obvious way to even tell them something is wrong. You end up doing the security equivalent of knocking on a locked office at night because the building is on fire and there's no doorbell.
 
