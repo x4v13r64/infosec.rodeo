@@ -15,8 +15,12 @@ ANONYMIZATION:
     section, because that's public praise/critique of their models, not a vuln. CONFIRM this is OK.
 OPEN ITEMS:
   - H1 DONE (official hacker API): 35 campaign reports, 3 paid, 11 informative; AWS 12->VDP, 6 fixed, 0 paid.
-  - Intigriti / Bugcrowd / MSRC: still to pull (Intigriti API token now available).
+  - Intigriti DONE (researcher API /payouts): 4 bounties x $1,500 = $6,000, all paid, all one semiconductor program.
+    (Researcher API has no submissions endpoint, so no per-report timelines from Intigriti.)
+  - Bugcrowd / MSRC: still to pull (no researcher API / replay blocked; need tokens or manual export).
   - Cantina turnaround + Intigriti stuck-slot frequency in the "what programs get right" section.
+  - TONE pass applied: funnier/self-deprecating, added AI-slop-vs-out-of-scope argument + threat-actor framing.
+  - IMAGES: pending direction (original SVG vs memes; movie theme Field of Dreams vs Good Will Hunting).
 -->
 
 *TL;DR: I found a lot of bugs. Almost nobody cared. This is the story of the gap between how scared the industry says it is of supply-chain attacks and how little happens when you hand one over.*
@@ -25,7 +29,7 @@ If you've been to a security conference in the last three years, you've seen thi
 
 Then we all go home and do nothing about the version of that exact problem sitting in our own repos.
 
-I know, because I went looking. Over a few months I built some tooling to find one specific, deeply unglamorous flavor of supply-chain exposure, and I ended up filing 816 findings across 421 organizations. This is what I learned, in three acts.
+I know, because I went looking. Over a few months I built some tooling to find one specific, deeply unglamorous flavor of supply-chain exposure, and then I did the thing where a reasonable hobby quietly curdles into a personality: I filed 816 findings across 421 organizations. This is what I learned, in three acts. It is only partly a story about me needing a new hobby.
 
 ## I Found the Bugs Everyone Says They're Afraid Of
 
@@ -63,6 +67,8 @@ But the median experience of reporting a live supply-chain bug to a large compan
 
 Here's the scoreboard from one major platform, where I filed 35 of these. Three paid a bounty. Three. The single most common outcome was not "fixed" and not "rejected," it was "informative": yes, this is real, no, we will not be paying for it. Stack up informative, not-applicable, duplicate, and spam and you have the large majority of the reports.
 
+Meanwhile, on a different platform, one semiconductor company quietly paid me $1,500 for this exact class of bug. Then did it again. Four times, same flat rate, no drama. Same category of finding, same guy reporting it, opposite answer. That's the part worth sitting with: the bug was always worth something. Whether anyone paid came down entirely to who happened to be on the other end of the form.
+
 Notice what none of these five are. None of them are "your finding is wrong." I got very few of those, and the ones I got were fair. The dismissals were almost never about *truth*. They were about *appetite*. The bug is real, reproducible, and reachable, and the company simply doesn't want to spend a triage slot, a payout, or a scope decision on it.
 
 Which raises the obvious question: if the thing every one of these companies publicly calls an existential threat isn't worth a triage slot when it lands in their inbox, what is the bounty system actually optimizing for?
@@ -81,6 +87,8 @@ AI turned bug bounty into a firehose. Anyone can point a model at a target and g
 
 Now the criticism, and it's the same everywhere: **triage is too slow.** Here's the tell. AI is obviously well integrated at the *intake filter*: dedup, spam suppression, first-pass validity, the stuff that protects the program's inbox. That part is fast and getting faster. But actual *triage*, where a human decides whether your real finding is real and what it's worth, still moves at the old pace. On one platform my reports usually drew a first response within a day, and then the decision that actually mattered could take three months. A couple are still in limbo, accepted but unresolved, half a year on. The industry raced to automate the half of the pipeline that protects the *program* from noise, and left the half that respects the *reporter's* time almost untouched. Point the same models you already trust for intake at first-pass triage too. Not to make the final call, but to get a real finding in front of a human in days instead of weeks. The technology is already in the building. It's just aimed at the wrong half of the funnel.
 
+You'll hear a tidy explanation for all of this, and it's the industry's favorite one right now: AI slop is killing bug bounty. Models let anyone generate a confident, wrong report in seconds, triage teams are buried, so of course things slow down and the bar goes up. And the slop is real, I'm not going to pretend it isn't. But the story falls apart the moment a recognized vulnerability class, the exact kind that maps to what supply-chain attackers are doing in the wild right now, lands in the queue reproducible and verified and gets waved through with an "out of scope." That's not a slop problem. You don't get to say the firehose of AI noise is drowning out the signal and then, when the signal shows up clean and hand-delivered, decide it wasn't worth getting wet for. The slop is a genuine headache. It's also a very convenient story for not resourcing triage and not paying for the messy, real, boring bugs that don't fit a tidy web-app template.
+
 And then the structural scandal, the part I actually want you to leave with. A huge share of supply-chain findings get ruled out of the *paid* scope and quietly rerouted to a Vulnerability Disclosure Program. A bug bounty pays you; a VDP thanks you. Same report, same fix, same company now measurably safer, and the only variable is whether they feel like opening their wallet.
 
 The tell is that some of the largest companies in the world run both at once. One of the biggest cloud-and-retail companies on the planet operates a well-funded paid bounty *and* a separate unpaid disclosure track on the same platform. I sent a dozen of these findings into the unpaid track. They fixed six of them and paid for none. The single report that reached the paid program next door came back marked informative. Fixing six supply-chain bugs for free while the paid queue waves the whole category through is not a budget decision at that scale. It's a statement that this problem, the one their own keynotes call existential, isn't worth a payout.
@@ -89,7 +97,7 @@ And that's still better than the companies with no front door at all. Some enorm
 
 Put it all together and here's the shape. The bug is everywhere. The companies mostly don't want it when you hand it to them. And the programs that broker the exchange have gotten very efficient at saying no fast, while routing the exact class of bug the industry claims to fear most into the lane that doesn't pay.
 
-Everyone agrees supply-chain attacks are the nightmare scenario. Almost nobody has priced a supply-chain *fix* as worth paying for. That gap, between the fear we perform on stage and the check we're willing to write, is not an abstraction. It's exactly where the next breach is going to grow.
+Everyone agrees supply-chain attacks are the nightmare scenario. It isn't hypothetical either: poisoned packages and hijacked dependencies are exactly how real intrusions are happening right now, by exactly the threat actors these same companies name in their own reports. And almost nobody has priced a supply-chain *fix* as worth paying for. That gap, between the fear we perform on stage and the check we're willing to write, is not an abstraction. It's exactly where the next breach is going to grow.
 
 The fix isn't complicated, even if it isn't easy. Bring supply-chain findings into paid scope, because they're precisely as serious as the keynotes say. Point the AI you already trust for intake at triage too, so real reports reach a human in days. And if you're a company large enough to have a keynote's worth of opinions about supply-chain security, be large enough to have a doorbell.
 
