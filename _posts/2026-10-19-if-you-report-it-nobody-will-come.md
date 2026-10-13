@@ -67,6 +67,8 @@ But the median experience of reporting a live supply-chain bug to a large compan
 
 Here's the scoreboard from one major platform, where I filed 35 of these. Three paid a bounty. Three. The single most common outcome was not "fixed" and not "rejected," it was "informative": yes, this is real, no, we will not be paying for it. Stack up informative, not-applicable, duplicate, and spam and you have the large majority of the reports.
 
+![The bug bounty box score: 35 supply-chain reports filed, 3 paid a bounty, 11 marked informative](/assets/img/blog/supply-chain-scoreboard.svg)
+
 Meanwhile, on a different platform, one semiconductor company quietly paid me $1,500 for this exact class of bug. Then did it again. Four times, same flat rate, no drama. Same category of finding, same guy reporting it, opposite answer. That's the part worth sitting with: the bug was always worth something. Whether anyone paid came down entirely to who happened to be on the other end of the form.
 
 Notice what none of these five are. None of them are "your finding is wrong." I got very few of those, and the ones I got were fair. The dismissals were almost never about *truth*. They were about *appetite*. The bug is real, reproducible, and reachable, and the company simply doesn't want to spend a triage slot, a payout, or a scope decision on it.
