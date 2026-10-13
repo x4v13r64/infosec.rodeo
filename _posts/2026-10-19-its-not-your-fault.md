@@ -1,5 +1,5 @@
 ---
-title: If You Report It, Nobody Will Come
+title: "It's Not Your Fault"
 author: Xavier Garceau-Aranda
 date: 2026-10-19 09:00:00 +0100
 ---
@@ -12,7 +12,9 @@ ANONYMIZATION:
   - Never name a target company or a specific bug. Use "a large company in vertical X" + size tier.
   - Real NUMBERS are fine and wanted (star/fork counts, day counts, aggregate totals).
   - Bug bounty PLATFORMS (Intigriti / Cantina / HackerOne) are named in the "what programs get right"
-    section, because that's public praise/critique of their models, not a vuln. CONFIRM this is OK.
+    section (confirmed OK: public praise/critique of their models, not a vuln).
+THEME: Good Will Hunting. Title "It's Not Your Fault"; "how do you like them apples?" at the reveal;
+    close lands on the "it's not your fault" beat aimed at fellow researchers.
 OPEN ITEMS:
   - H1 DONE (official hacker API): 35 campaign reports, 3 paid, 11 informative; AWS 12->VDP, 6 fixed, 0 paid.
   - Intigriti DONE (researcher API /payouts): 4 bounties x $1,500 = $6,000, all paid, all one semiconductor program.
@@ -20,7 +22,7 @@ OPEN ITEMS:
   - Bugcrowd / MSRC: still to pull (no researcher API / replay blocked; need tokens or manual export).
   - Cantina turnaround + Intigriti stuck-slot frequency in the "what programs get right" section.
   - TONE pass applied: funnier/self-deprecating, added AI-slop-vs-out-of-scope argument + threat-actor framing.
-  - IMAGES: pending direction (original SVG vs memes; movie theme Field of Dreams vs Good Will Hunting).
+  - IMAGES: hero box-score only for now (user choice); no further images yet.
 -->
 
 *TL;DR: I found a lot of bugs. Almost nobody cared. This is the story of the gap between how scared the industry says it is of supply-chain attacks and how little happens when you hand one over.*
@@ -65,7 +67,7 @@ But the median experience of reporting a live supply-chain bug to a large compan
 
 **5. The mitigation that isn't.** The most technically interesting failure, usually offered in good faith. Someone points at a real piece of config and says "we're protected, see." And they are, from one angle. The workspace override protects local development. The runtime path injection protects the sandbox. The private index is configured, on the machines that have it configured. None of those follow the artifact out the door. The published package, the copied sample, the fresh install all resolve the name the plain way, against the public index, exactly as if the clever mitigation didn't exist. I spent more words than I'd like admitting explaining the difference between "resolves safely in our repo" and "resolves safely everywhere this ships." It's an easy distinction to miss. It's also the entire bug.
 
-Here's the scoreboard from one major platform, where I filed 35 of these. Three paid a bounty. Three. The single most common outcome was not "fixed" and not "rejected," it was "informative": yes, this is real, no, we will not be paying for it. Stack up informative, not-applicable, duplicate, and spam and you have the large majority of the reports.
+Here's the scoreboard from one major platform, where I filed 35 of these. How do you like them apples? Three paid a bounty. Three. The single most common outcome was not "fixed" and not "rejected," it was "informative": yes, this is real, no, we will not be paying for it. Stack up informative, not-applicable, duplicate, and spam and you have the large majority of the reports.
 
 ![The bug bounty box score: 35 supply-chain reports filed, 3 paid a bounty, 11 marked informative](/assets/img/blog/supply-chain-scoreboard.svg)
 
@@ -102,5 +104,9 @@ Put it all together and here's the shape. The bug is everywhere. The companies m
 Everyone agrees supply-chain attacks are the nightmare scenario. It isn't hypothetical either: poisoned packages and hijacked dependencies are exactly how real intrusions are happening right now, by exactly the threat actors these same companies name in their own reports. And almost nobody has priced a supply-chain *fix* as worth paying for. That gap, between the fear we perform on stage and the check we're willing to write, is not an abstraction. It's exactly where the next breach is going to grow.
 
 The fix isn't complicated, even if it isn't easy. Bring supply-chain findings into paid scope, because they're precisely as serious as the keynotes say. Point the AI you already trust for intake at triage too, so real reports reach a human in days. And if you're a company large enough to have a keynote's worth of opinions about supply-chain security, be large enough to have a doorbell.
+
+One last thing, for anyone who's done this and come away feeling small about it. When you hand someone a live, reproducible bug and it comes back "informative," or "out of scope," or marked spam within the hour, the easy conclusion is that you did something wrong. That the report wasn't clear enough. That the bug wasn't real enough. That maybe you're the problem.
+
+You're not. It's not your fault. The bug was real, the fix was free, and somebody on the other end just decided it wasn't worth the trouble. That part is on them, not you.
 
 The slide was right. We just never funded it.
