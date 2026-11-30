@@ -2,6 +2,7 @@
 title: "Nobody wants your supply-chain bugs"
 author: Xavier Garceau-Aranda
 date: 2026-11-30 09:00:00 +0100
+description: It takes a bad time to make you look hard at the thing you walked past a hundred times.
 ---
 
 > *You'll have bad times, but it'll always wake you up to the good stuff you weren't paying attention to.*
